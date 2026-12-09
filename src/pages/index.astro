@@ -9,28 +9,28 @@ const collections = [...new Set(posts.map((p) => p.metadata.collection))];
 
 <Layout>
   <div class="directory-shell container">
-    <aside class="directory-intro">
-      <span class="eyebrow">A PERSONALLY USEFUL INTERNET</span>
-      <h1>
-        Good links.
-        <br />
-        <em>Kept close.</em>
-      </h1>
-      <p>A small directory for people who make things with words.</p>
-      <div class="directory-stat">
-        <strong>{posts.length}</strong>
-        <span>places to begin</span>
-      </div>
-      <p class="page-note">
-        A directory is a content collection too. Whiz stores the destinations
-        and the reasons to keep them.
-      </p>
+    <aside class="collection-rail">
+      <h1>Switchboard</h1>
+      <p>Link index</p>
+      <nav aria-label="Collections">
+        {collections.map((c) => (
+          <button data-jump-collection={c}>{c}</button>
+        ))}
+      </nav>
+      <button class="task-action" id="export-links">
+        Export saved links
+      </button>
+      <p class="task-status" id="export-status" role="status"></p>
     </aside>
     <section class="directory-window" id="collection">
       <div class="directory-bar">
         <span aria-hidden="true">▦</span>
         <strong>THE USEFUL WEB</strong>
-        <span>Independent reading list</span>
+        <span>
+          <button id="compact-links" aria-pressed="false">
+            Compact view
+          </button>
+        </span>
       </div>
       <div class="directory-tools">
         <label for="link-search">
@@ -96,4 +96,9 @@ const collections = [...new Set(posts.map((p) => p.metadata.collection))];
       </p>
     </section>
   </div>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>
