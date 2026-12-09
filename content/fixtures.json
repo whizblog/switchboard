@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "switchboard-author",
+    "title": "The Whiz editor",
+    "summary": "Start with a few words.",
+    "content": "## A home for the writing\n\nAuthor a draft in the browser and keep the words independent of the frontend. Publish when the content is ready.\n\n### Why keep it here\n\nA focused authoring surface can serve a blog, a reference guide, or an entirely different reader experience.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-switchboard"],
+    "metadata": {
+      "starter": "switchboard",
+      "kind": "link",
+      "url": "https://app.whiz.pub",
+      "collection": "Author"
+    }
+  },
+  {
+    "slug": "switchboard-api",
+    "title": "The REST API",
+    "summary": "Fetch published content on your server or build machine.",
+    "content": "## A clear content boundary\n\nRead the API documentation before connecting a custom frontend. Keep credentials in server or build variables, and expose only the published fields your reader needs.\n\n### Start small\n\nTry fixture mode first. Then use the starter seed command to create drafts in your own account.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-switchboard"],
+    "metadata": {
+      "starter": "switchboard",
+      "kind": "link",
+      "url": "https://docs.whiz.pub/api.html",
+      "collection": "Build"
+    }
+  },
+  {
+    "slug": "switchboard-cli",
+    "title": "The command line",
+    "summary": "Make publishing part of your terminal workflow.",
+    "content": "## Words from the terminal\n\nThe CLI provides another way to work with Whiz. Use the documented authentication flow and inspect a draft before publishing it.\n\nA command-line workflow fits well beside your source code without coupling the content to that code.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-switchboard"],
+    "metadata": {
+      "starter": "switchboard",
+      "kind": "link",
+      "url": "https://docs.whiz.pub/cli.html",
+      "collection": "Author"
+    }
+  },
+  {
+    "slug": "switchboard-mcp",
+    "title": "Whiz for agents",
+    "summary": "Work with content through an authenticated MCP connection.",
+    "content": "## A tool for the authoring side\n\nMCP lets a connected client work with Whiz content. Keep the same tags and metadata contract when an agent creates a draft for a starter.\n\nThe public frontend still reads published content through its own server or build step.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-switchboard"],
+    "metadata": {
+      "starter": "switchboard",
+      "kind": "link",
+      "url": "https://docs.whiz.pub/mcp.html",
+      "collection": "Build"
+    }
+  },
+  {
+    "slug": "switchboard-gallery",
+    "title": "The starter collection",
+    "summary": "Twenty-four ways to give Markdown a different home.",
+    "content": "## Browse by experience\n\nThe collection explores the boundary between a small content model and a distinctive reader interface. Start with a working example, then make the structure your own.\n\n### Keep it portable\n\nEvery starter includes original fixtures so that you can explore without an account.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-switchboard"],
+    "metadata": {
+      "starter": "switchboard",
+      "kind": "link",
+      "url": "https://whizblog.github.io/",
+      "collection": "Explore"
+    }
+  }
+]

@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, formatDate } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+const posts = await getPosts();
+const collections = [...new Set(posts.map((p) => p.metadata.collection))];
+---
+
+<Layout>
+  <div class="directory-shell container">
+    <aside class="directory-intro">
+      <span class="eyebrow">A PERSONALLY USEFUL INTERNET</span>
+      <h1>
+        Good links.
+        <br />
+        <em>Kept close.</em>
+      </h1>
+      <p>A small directory for people who make things with words.</p>
+      <div class="directory-stat">
+        <strong>{posts.length}</strong>
+        <span>places to begin</span>
+      </div>
+      <p class="page-note">
+        A directory is a content collection too. Whiz stores the destinations
+        and the reasons to keep them.
+      </p>
+    </aside>
+    <section class="directory-window" id="collection">
+      <div class="directory-bar">
+        <span aria-hidden="true">▦</span>
+        <strong>THE USEFUL WEB</strong>
+        <span>Independent reading list</span>
+      </div>
+      <div class="directory-tools">
+        <label for="link-search">
+          Find a link
+          <input
+            id="link-search"
+            type="search"
+            placeholder="API, writing, agents…"
+          />
+        </label>
+        <div class="directory-tabs" role="group" aria-label="Reading list">
+          <button data-view="all" aria-pressed="true">
+            All links
+          </button>
+          <button data-view="saved" aria-pressed="false">
+            Saved on this device
+          </button>
+        </div>
+        <label>
+          Collection
+          <select id="link-collection">
+            <option value="all">Every collection</option>
+            {collections.map((c) => (
+              <option value={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p class="live-result" id="link-count" aria-live="polite"></p>
+      <div class="link-stack">
+        {posts.map((p) => (
+          <article
+            class="directory-link"
+            data-id={p.slug}
+            data-collection={p.metadata.collection}
+          >
+            <span class="link-letter" aria-hidden="true">
+              {p.title[0]}
+            </span>
+            <div>
+              <span class="eyebrow">{p.metadata.collection}</span>
+              <h2>
+                <a href={p.metadata.url} rel="noopener noreferrer">
+                  {p.title}
+                </a>
+              </h2>
+              <p>{p.summary}</p>
+              <a class="link-note" href={withBase('/entry/' + p.slug + '/')}>
+                Why it’s here
+              </a>
+            </div>
+            <button class="save-link" data-save={p.slug} aria-pressed="false">
+              Save
+            </button>
+          </article>
+        ))}
+      </div>
+      <p class="empty" id="link-empty" hidden>
+        No links match. Try another collection or save a link first.
+      </p>
+      <p class="page-note">
+        Your saved list stays in this browser. No account or public votes.
+      </p>
+    </section>
+  </div>
+</Layout>
